@@ -14,3 +14,19 @@ s1.welcome()
 s1.age = 21  # Update age
 print(f"{s1.name} is now {s1.age} years old.")
 print(s1.name, s1.age)
+
+# deleting attribute #s1.name
+del s1.name
+# Attempting to access deleted attribute
+try:
+    print(s1.name)
+except AttributeError:
+    print("Attribute 'name' has been deleted.")
+
+# deleting the object #s1
+del s1
+# Attempting to access deleted object   
+try:
+    print(s1.name)
+except NameError:
+    print("Object 's1' has been deleted and cannot be accessed.")
