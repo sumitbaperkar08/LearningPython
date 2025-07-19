@@ -1,28 +1,24 @@
 class Account:
-    def __init__(self,AccountNo,Balance):
+    def __init__(self,AccountNo,Balance,Password=None):
         self.AccountNo = AccountNo
         self.Balance = Balance
+        # Creating a private attribute for Password
+        self.__Password = Password
 
-    def deposit(self, amount):
-        self.Balance += amount
-        print(f"Deposited: {amount}")
-
-    def withdraw(self, amount):
-        if amount > self.Balance:
-            print("Insufficient funds")
-        else:
-            self.Balance -= amount
-            print(f"Withdrawn: {amount}")
+    # Method to get the password
+    def get_password(self):
+        return self.__Password
 
     def get_balance(self):
         return self.Balance
-    
-Acc1 = Account("123456789", 1000)
+
+Acc1 = Account("123456789", 1000, "securepassword")
 print(f"Account No: {Acc1.AccountNo}")
 print(f"Initial Balance: {Acc1.get_balance()}")
-Acc1.deposit(500)
-print(f"Balance after deposit: {Acc1.get_balance()}")
-Acc1.withdraw(300)
-print(f"Balance after withdrawal: {Acc1.get_balance()}")
-Acc1.withdraw(1500)  # Attempt to withdraw more than balance
-print(f"Final Balance: {Acc1.get_balance()}")
+
+try:
+    print(Acc1.__Password)  # This will raise an error since __Password is private
+except AttributeError:
+    print("Cannot access private attribute '__Password' directly.")
+
+print(f"Password: {Acc1.get_password()}")  # Accessing private attribute through a method
