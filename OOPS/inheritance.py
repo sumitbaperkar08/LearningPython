@@ -1,15 +1,21 @@
-# Example of Single level inheritance
-# Parent class
+# Example of Multi level inheritance
+# Base class (Grandparent)
 class Animal:
-    def speak(self):
-        print("The animal makes a sound")
+    def eat(self):
+        print("Animal is eating")
 
-# Child class inherits from Animal
+# Intermediate class (Parent)
 class Dog(Animal):
     def bark(self):
-        print("The dog barks")
+        print("Dog is barking")
 
-# Create an object of Dog
-dog1 = Dog()
-dog1.speak()  # Inherited from Animal
-dog1.bark()   # Defined in Dog
+# Derived class (Child)
+class Puppy(Dog):
+    def weep(self):
+        print("Puppy is weeping")
+
+# Create an object of Puppy
+puppy1 = Puppy()
+puppy1.eat()   # Inherited from Animal
+puppy1.bark()  # Inherited from Dog
+puppy1.weep()  # Defined in Puppy
