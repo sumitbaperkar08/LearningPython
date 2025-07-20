@@ -1,21 +1,20 @@
-# Example of Multi level inheritance
-# Base class (Grandparent)
-class Animal:
-    def eat(self):
-        print("Animal is eating")
+# Example of Multiple inheritance
+# First parent class
+class Father:
+    def skills(self):
+        print("Father: Knows gardening and carpentry")
 
-# Intermediate class (Parent)
-class Dog(Animal):
-    def bark(self):
-        print("Dog is barking")
+# Second parent class
+class Mother:
+    def skills(self):
+        print("Mother: Knows cooking and painting")
 
-# Derived class (Child)
-class Puppy(Dog):
-    def weep(self):
-        print("Puppy is weeping")
+# Child class inherits from both
+class Child(Father, Mother):
+    def own_skills(self):
+        print("Child: Knows coding")
 
-# Create an object of Puppy
-puppy1 = Puppy()
-puppy1.eat()   # Inherited from Animal
-puppy1.bark()  # Inherited from Dog
-puppy1.weep()  # Defined in Puppy
+# Create object of Child
+c = Child()
+c.skills()        # This case father's skills called first due to method resolution order (MRO)
+c.own_skills()    # Child's own method
