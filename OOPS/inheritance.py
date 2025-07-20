@@ -1,20 +1,20 @@
-# Example of Multiple inheritance
-# First parent class
-class Father:
-    def skills(self):
-        print("Father: Knows gardening and carpentry")
+class Car:
+    def __init__(self, type):
+        self.type = type
 
-# Second parent class
-class Mother:
-    def skills(self):
-        print("Mother: Knows cooking and painting")
+    @staticmethod
+    def start():
+        print("Car started")
 
-# Child class inherits from both
-class Child(Father, Mother):
-    def own_skills(self):
-        print("Child: Knows coding")
+    @staticmethod
+    def stop():
+        print("Car stopped")
 
-# Create object of Child
-c = Child()
-c.skills()        # This case father's skills called first due to method resolution order (MRO)
-c.own_skills()    # Child's own method
+class Toyota(Car):
+    def __init__(self, name, type):
+        self.name = name
+        super().__init__(type)
+
+car1 = Toyota("Corolla", "Electric")
+print(car1.name)  # Output: Corolla
+print(car1.type)  # Output: Electric
