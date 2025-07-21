@@ -1,9 +1,17 @@
-# Operator Overloading
+class Complex:
+    def __init__(self, real, imag):
+        self.real = real
+        self.imag = imag
 
-a = 10
-b = 20
-print(a + b)  # Addition of two integers
+    def showNo(self):
+        print(f"{self.real}i + {self.imag}j")
+    
+    def __add__(self, other):
+        print("Adding two complex numbers")
+        return Complex(self.real + other.real, self.imag + other.imag)
 
-print("10" + "20")  # Concatenation of two strings
+N1 = Complex(2, 3)
+N2 = Complex(4, 5)
 
-print([1, 2] + [3, 4])  # Concatenation of two lists
+N3 = N1 + N2
+N3.showNo()
